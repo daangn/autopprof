@@ -4,7 +4,7 @@
 package queryer
 
 import (
-	"github.com/containerd/cgroups"
+	"github.com/containerd/cgroups/v3"
 )
 
 //go:generate mockgen -source=queryer.go -destination=queryer_mock.go -package=queryer

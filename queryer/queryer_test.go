@@ -6,7 +6,7 @@ package queryer
 import (
 	"testing"
 
-	"github.com/containerd/cgroups"
+	"github.com/containerd/cgroups/v3"
 )
 
 func TestNewCgroupQueryer(t *testing.T) {
