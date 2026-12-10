@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/containerd/cgroups"
+	"github.com/containerd/cgroups/v3"
 )
 
 func TestCgroupV1_CPUUsage(t *testing.T) {

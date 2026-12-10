@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/containerd/cgroups"
-	v1 "github.com/containerd/cgroups/stats/v1"
+	"github.com/containerd/cgroups/v3/cgroup1"
+	v1 "github.com/containerd/cgroups/v3/cgroup1/stats"
 )
 
 const (
@@ -100,8 +100,8 @@ func (c *cgroupV1) snapshotCPUUsage(usage uint64) {
 
 func (c *cgroupV1) stat() (*v1.Metrics, error) {
 	var (
-		path    = cgroups.StaticPath(c.staticPath)
-		cg, err = cgroups.Load(cgroups.V1, path)
+		path    = cgroup1.StaticPath(c.staticPath)
+		cg, err = cgroup1.Load(path)
 	)
 	if err != nil {
 		return nil, err

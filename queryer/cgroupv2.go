@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	cgroupsv2 "github.com/containerd/cgroups/v2"
-	"github.com/containerd/cgroups/v2/stats"
+	cgroupsv2 "github.com/containerd/cgroups/v3/cgroup2"
+	"github.com/containerd/cgroups/v3/cgroup2/stats"
 )
 
 const (
@@ -138,7 +138,7 @@ func (c *cgroupV2) stat() (*stats.Metrics, error) {
 	if err != nil {
 		return nil, err
 	}
-	m, err := cgroupsv2.LoadManager(c.mountPoint, path)
+	m, err := cgroupsv2.Load(path, cgroupsv2.WithMountpoint(c.mountPoint))
 	if err != nil {
 		return nil, err
 	}
